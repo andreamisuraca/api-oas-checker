@@ -22,7 +22,7 @@ onmessage = async (e) => {
 
     if (rulesetFilename.endsWith(atob(targetSuffixBase64))) {
       originalResults = originalResults.map((issue) => {
-        if (issue.severity === SEVERITY_LEVELS.error) {
+        if (issue.severity === SEVERITY_LEVELS.error && issue.code === 'parser') {
           return {
             ...issue,
             severity: SEVERITY_LEVELS.warn,
